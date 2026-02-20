@@ -395,7 +395,7 @@ anno_col <- data.frame(
   Time = rep(c("00h", "02h", "06h", "12h", "24h", "48h", "72h"), times = 7)
 )
 
-# Crucial: The row names of your annotation must match the column names of your matrix
+# Crucial: The row names of annotation must match the column names of the matrix
 rownames(anno_col) <- colnames(df_sheet3)[2:50]
 
 # 1. Prepare the matrix
@@ -516,7 +516,7 @@ legend("topright",
        title = "Stage", 
        bty = "n")
 
-# Size legend: showing what 10, 20, and 30 genes look like
+# Size legend
 size_samples <- c(10, 20, 30)
 legend("bottomright", 
        legend = size_samples, 
@@ -569,7 +569,7 @@ barplot(plot_data,
         args.legend = list(x = "topright", bty = "n"),
         las = 1)                       # Makes the Y-axis numbers horizontal
 
-#Task 7. Reproduce panel 2g: Directed cell–cell interaction network
+##Task 7. Reproduce panel 2g: Directed cell–cell interaction network
 #Goal: Visualize directional communication changes.
 
 #Requirements:
@@ -594,11 +594,11 @@ adj_matrix <- as.matrix(df_sheet7[, -1])
 rownames(adj_matrix) <- df_sheet7[[1]]
 net <- graph_from_adjacency_matrix(adj_matrix, mode = "directed", weighted = TRUE, diag = FALSE)
 
-# 2. Match the exact examiner colors
+# 2. colors
 node_pink  <- "#f7a1c4"
 label_navy <- "#000080"
 
-# 3. Simple Plotting (No complicated seeds or force-simulations)
+# 3. Simple Plotting 
 plot(net,
      # layout_in_circle is the secret to the 'un-clumped' look
      layout = layout_in_circle(net), 
@@ -618,5 +618,6 @@ plot(net,
      edge.width = E(net)$weight * 5, 
      edge.arrow.size = 0.5,           
      edge.color = "gray70",          
-     edge.curved = 0                 # No curves, just like the examiner
+     edge.curved = 0                 # No curves
 )
+
